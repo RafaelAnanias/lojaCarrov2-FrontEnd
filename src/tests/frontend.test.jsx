@@ -4,19 +4,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { authHeaders } from "../services/api";
 import MeusAgendamentos from "../pages/MeusAgendamentos";
 
-// Mock do AuthContext para testar telas autenticadas sem precisar de login real
 vi.mock("../context/AuthContext", () => ({
   useAuth: () => ({ isAdmin: true, user: { id: 1, nome: "Admin", cargo: "ADMIN" } }),
 }));
 
-describe("Testes do Frontend - Loja de Carros (Requisito 5.3)", () => {
+describe("Testes do Frontend", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
   });
 
-  // 1. Renderização da listagem de veículos
-  it("1. deve renderizar a listagem de veículos corretamente", () => {
+ 
+  it("Deve renderizar a listagem de veículos corretamente", () => {
     const veiculos = [
       { id: 1, marca: "Toyota", modelo: "Corolla", anoModelo: 2024, preco: 145000 },
       { id: 2, marca: "Honda", modelo: "Civic", anoModelo: 2023, preco: 138000 },
@@ -36,8 +35,8 @@ describe("Testes do Frontend - Loja de Carros (Requisito 5.3)", () => {
     expect(screen.getByText(/Honda Civic/i)).toBeInTheDocument();
   });
 
-  // 2. Validação do formulário de login
-  it("2. deve exibir erro ao tentar fazer login com campos vazios", () => {
+
+  it("Deve exibir erro ao tentar fazer login com campos vazios", () => {
     function FormLoginTeste() {
       const [email, setEmail] = useState("");
       const [senha, setSenha] = useState("");
@@ -66,8 +65,8 @@ describe("Testes do Frontend - Loja de Carros (Requisito 5.3)", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Preencha e-mail e senha.");
   });
 
-  // 3. Validação do formulário de cadastro de veículos
-  it("3. deve validar campos obrigatórios no cadastro de veículos", () => {
+ 
+  it("Deve validar campos obrigatórios no cadastro de veículos", () => {
     function FormCadastroTeste() {
       const [marca, setMarca] = useState("");
       const [modelo, setModelo] = useState("");
@@ -96,9 +95,7 @@ describe("Testes do Frontend - Loja de Carros (Requisito 5.3)", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Marca e modelo são obrigatórios.");
   });
 
-  // 4. Comportamento do serviço de API (cabeçalhos de autenticação)
-// 4. Comportamento do serviço de API (cabeçalhos de autenticação)
-  it("4. deve incluir o token JWT nos cabeçalhos do serviço de API", () => {
+  it("Deve incluir o token JWT nos cabeçalhos do serviço de API", () => {
     const spy = vi.spyOn(Storage.prototype, "getItem").mockReturnValue("meu-token-jwt-123");
 
     const headers = authHeaders(true);
@@ -108,8 +105,8 @@ describe("Testes do Frontend - Loja de Carros (Requisito 5.3)", () => {
     expect(headers["Content-Type"]).toBe("application/json");
   });
 
-  // 5. Renderização e comportamento da tela real de Agendamentos (RF05)
-  it("5. deve carregar e exibir agendamentos com filtros na tela de MeusAgendamentos", async () => {
+
+  it("Deve carregar e exibir agendamentos com filtros na tela de MeusAgendamentos", async () => {
     global.fetch = vi.fn((url) => {
       if (url.includes("/testdrive/todos")) {
         return Promise.resolve({
